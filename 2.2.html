@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title> Web Project</title>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f4f4;
+}
+
+header {
+    background: #2c7a7b;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    padding: 20px;
+}
+
+section {
+    background: white;
+    padding: 20px;
+    margin: 10px;
+    width: 40%;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    padding: 10px;
+    background: teal;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+/* LIST */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    padding: 8px;
+    background: #ddd;
+    margin-top: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* GALLERY */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+}
+
+.gallery img {
+    width: 100%;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* FULLSCREEN PREVIEW */
+#previewBox {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+#previewBox img {
+    width: 70%;
+    border-radius: 10px;
+}
+
+#previewBox span {
+    position: absolute;
+    top: 20px;
+    right: 40px;
+    color: white;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    section {
+        width: 90%;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <h1>Intermediate Web Project</h1>
+</header>
+
+<div class="container">
+
+    <!-- CONTACT FORM -->
+    <section>
+        <h2>Contact Form</h2>
+
+        <form id="contactForm">
+            <input type="text" id="name" placeholder="Enter Name">
+            <input type="email" id="email" placeholder="Enter Email">
+
+            <select id="domain">
+                <option value="">Select Domain</option>
+                <option>Web Development</option>
+                <option>Data Science</option>
+                <option>Machine Learning</option>
+                <option>Artificial Intelligence</option>
+                <option>Cyber Security</option>
+                <option>Cloud Computing</option>
+                <option>App Development</option>
+            </select>
+
+            <textarea id="message" placeholder="Enter Message"></textarea>
+            <button type="submit">Submit</button>
+        </form>
+
+        <p id="error"></p>
+    </section>
+
+    <!-- TODO LIST -->
+    <section>
+        <h2>To-Do List</h2>
+
+        <input type="text" id="taskInput" placeholder="Enter Task">
+        <button onclick="addTask()">Add</button>
+
+        <ul id="taskList"></ul>
+    </section>
+
+    <!-- OFFER LETTER -->
+    <section style="width: 90%;">
+        <h2>Sample Offer Letter</h2>
+
+        <div class="gallery">
+            <img src="C:\Users\PRATHAP\Downloads\APSPL2631136 (1)_page-0001.jpg" onclick="preview(this.src)">
+        </div>
+    </section>
+
+    <!-- CERTIFICATES -->
+    <section style="width: 90%;">
+        <h2>Sample Certificates</h2>
+
+        <div class="gallery">
+            <img src="C:\Users\PRATHAP\Downloads\Ibm Web basic_page-0001.jpg"  onclick="preview(this.src)">
+            <img src="C:\Users\PRATHAP\Downloads\MyXvBcppsW2FkNYCX_ifobHAoMjQs9s6bKS_6952ae41beda68c473d26eae_1767360979616_completion_certificate_page-0001.jpg"  onclick="preview(this.src)">
+            <img src="C:\Users\PRATHAP\Downloads\1d3378f1-cfad-476e-9349-a6d7e6e0bdb2_page-0001.jpg"  onclick="preview(this.src)">
+        </div>
+    </section>
+
+</div>
+
+<!-- IMAGE PREVIEW -->
+<div id="previewBox">
+    <span onclick="closePreview()">✖</span>
+    <img id="previewImg">
+</div>
+
+<script>
+// FORM VALIDATION
+document.getElementById("contactForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let domain = document.getElementById("domain").value;
+    let message = document.getElementById("message").value.trim();
+    let error = document.getElementById("error");
+
+    if (name === "" || email === "" || domain === "" || message === "") {
+        error.textContent = "All fields are required!";
+        error.style.color = "red";
+        return;
+    }
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.match(emailPattern)) {
+        error.textContent = "Invalid Email Format!";
+        error.style.color = "red";
+        return;
+    }
+
+    error.textContent = "Form Submitted Successfully!";
+    error.style.color = "green";
+});
+
+// TODO LIST
+function addTask() {
+    let input = document.getElementById("taskInput");
+    let task = input.value.trim();
+
+    if (task === "") return;
+
+    let li = document.createElement("li");
+    li.textContent = task;
+
+    let btn = document.createElement("button");
+    btn.textContent = "X";
+
+    btn.onclick = function() {
+        li.remove();
+    };
+
+    li.appendChild(btn);
+    document.getElementById("taskList").appendChild(li);
+
+    input.value = "";
+}
+
+// IMAGE PREVIEW
+function preview(src) {
+    document.getElementById("previewBox").style.display = "flex";
+    document.getElementById("previewImg").src = src;
+}
+
+function closePreview() {
+    document.getElementById("previewBox").style.display = "none";
+}
+</script>
+
+</body>
+</html>
